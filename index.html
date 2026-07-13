@@ -1,0 +1,499 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CafeBite – Fresh Fast Food Delivered Hot & Fast</title>
+  <meta name="description" content="CafeBite is a premium dark-themed fast food ordering experience with modern UI, cart checkout, offers, reviews and responsive design." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-RXf+QSDCUQs5eQ5OOhhCtA7Gc4fW8l5gO7g4e7oJtqrcyC7Qzq6jF7cxV3KcV7zRzQ3lpn7omjNf8v+O9Sz3dA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+  <!-- LOADING SCREEN -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">Cafe<span>Bite</span></div>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+      <p class="loader-text">Preparing your feast...</p>
+    </div>
+  </div>
+
+  <!-- SCROLL TO TOP -->
+  <button id="scrollTop" title="Back to top"><i class="fas fa-chevron-up"></i></button>
+
+  <!-- STICKY NAVBAR -->
+  <nav id="navbar">
+    <div class="nav-container container">
+      <a href="#home" class="nav-logo">Cafe<span>Bite</span></a>
+      <button class="hamburger" id="hamburger" aria-label="Open navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#menu" class="nav-link">Menu</a></li>
+        <li><a href="#offers" class="nav-link">Offers</a></li>
+        <li><a href="#reservation" class="nav-link">Reserve</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div class="search-wrap">
+          <input id="searchInput" class="search-input" type="text" placeholder="Search food..." aria-label="Search food items" />
+          <button id="searchBtn" class="search-btn" aria-label="Search"><i class="fas fa-search"></i></button>
+        </div>
+        <button id="cartBtn" class="cart-btn" aria-label="Open cart">
+          <i class="fas fa-shopping-bag"></i>
+          <span id="cartCount" class="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CART SIDEBAR -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h2><i class="fas fa-shopping-bag"></i> Your Order</h2>
+      <button id="cartClose" class="cart-close" aria-label="Close cart"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty" id="cartEmpty">
+        <i class="fas fa-utensils"></i>
+        <p>Your cart is empty</p>
+        <span>Add some delicious items!</span>
+      </div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none;">
+      <div class="cart-subtotal"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
+      <div class="cart-delivery"><span>Delivery</span><span id="cartDelivery">₹40</span></div>
+      <div class="cart-total"><span>Total</span><span id="cartTotal">₹0</span></div>
+      <button class="checkout-btn"><i class="fas fa-bolt"></i> Checkout</button>
+      <p class="free-delivery-note" id="freeDeliveryNote"></p>
+    </div>
+  </aside>
+
+  <div class="checkout-overlay" id="checkoutOverlay"></div>
+  <section class="checkout-modal" id="checkoutModal" aria-hidden="true">
+    <div class="checkout-card">
+      <div class="checkout-header">
+        <h2>Checkout</h2>
+        <button id="checkoutClose" class="modal-close" aria-label="Close checkout"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="checkout-progress">
+        <span class="progress-step active" data-step="1">Contact</span>
+        <span class="progress-step" data-step="2">Delivery</span>
+        <span class="progress-step" data-step="3">Summary</span>
+      </div>
+      <form id="checkoutForm" class="checkout-body">
+        <div class="checkout-step active" data-step="1">
+          <p class="checkout-step-title">Tell us where to send your order.</p>
+          <div class="field-row">
+            <input type="text" name="checkoutName" required placeholder="Full Name" />
+            <input type="email" name="checkoutEmail" required placeholder="Email Address" />
+          </div>
+          <div class="field-row">
+            <input type="tel" name="checkoutPhone" required placeholder="Phone Number" />
+            <input type="text" name="checkoutAddress" required placeholder="Delivery Address" />
+          </div>
+        </div>
+        <div class="checkout-step" data-step="2">
+          <p class="checkout-step-title">Choose your preferred delivery details.</p>
+          <div class="field-row">
+            <input type="text" name="checkoutLandmark" placeholder="Landmark or street" />
+            <input type="text" name="checkoutInstructions" placeholder="Delivery instructions" />
+          </div>
+          <textarea name="checkoutNotes" rows="4" placeholder="Any special requests?"></textarea>
+        </div>
+        <div class="checkout-step" data-step="3">
+          <div class="checkout-summary" id="checkoutSummary"></div>
+        </div>
+      </form>
+      <div class="checkout-actions">
+        <button class="btn btn-outline" id="checkoutBack">Back</button>
+        <button class="btn btn-primary" id="checkoutNext">Continue</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- HERO SECTION -->
+  <section id="home" class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <div class="hero-badge"><i class="fas fa-fire"></i> #1 Food Delivery App</div>
+      <h1 class="hero-title">Fresh Fast Food<br/><span>Delivered Hot & Fast</span></h1>
+      <p class="hero-sub">Enjoy premium flavours, speedy delivery, and curated combos crafted for your cravings.</p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn btn-primary"><i class="fas fa-utensils"></i> Order Now</a>
+        <a href="#offers" class="btn btn-outline"><i class="fas fa-tag"></i> View Offers</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span>10K+</span><p>Happy Customers</p></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span>50+</span><p>Menu Items</p></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span>4.9★</span><p>Avg Rating</p></div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint"><span>Scroll Down</span><i class="fas fa-chevron-down"></i></div>
+  </section>
+
+  <!-- MENU SECTION -->
+  <section id="menu" class="menu-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Our Menu</span>
+        <h2>What Would You Like<br/><span>To Eat Today?</span></h2>
+        <p>Freshly prepared with premium ingredients. Every bite tells a story.</p>
+      </div>
+      <div class="filter-wrap">
+        <button class="filter-btn active" data-filter="all"><i class="fas fa-border-all"></i> All</button>
+        <button class="filter-btn" data-filter="veg"><i class="fas fa-leaf"></i> Veg</button>
+        <button class="filter-btn" data-filter="non-veg"><i class="fas fa-drumstick-bite"></i> Non-Veg</button>
+        <button class="filter-btn" data-filter="vegan"><i class="fas fa-seedling"></i> Vegan</button>
+        <button class="filter-btn" data-filter="gluten-free"><i class="fas fa-ban"></i> Gluten-Free</button>
+        <button class="filter-btn" data-filter="drinks"><i class="fas fa-glass-whiskey"></i> Drinks</button>
+      </div>
+      <div class="menu-grid" id="menuGrid">
+        <div class="food-card" data-category="non-veg" data-name="Classic Smash Burger">
+          <div class="food-badge non-veg-badge"><i class="fas fa-circle"></i></div>
+          <div class="food-img-wrap">
+            <img class="food-img" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80" alt="Classic Smash Burger" loading="lazy" />
+            <div class="food-img-overlay"><i class="fas fa-eye"></i></div>
+          </div>
+          <div class="food-info">
+            <div class="food-top"><h3 class="food-name">Classic Smash Burger</h3><div class="food-rating"><i class="fas fa-star"></i> 4.8</div></div>
+            <p class="food-desc">Double smash patty, cheddar, pickles & secret sauce on a brioche bun.</p>
+            <div class="food-bottom"><span class="food-price">₹249</span><button class="add-cart-btn" data-name="Classic Smash Burger" data-price="249" data-img="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80"><i class="fas fa-plus"></i> Add</button></div>
+          </div>
+        </div>
+        <div class="food-card" data-category="veg" data-name="Margherita Supreme">
+          <div class="food-badge veg-badge"><i class="fas fa-circle"></i></div>
+          <div class="food-img-wrap">
+            <img class="food-img" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=80" alt="Margherita Supreme Pizza" loading="lazy" />
+            <div class="food-img-overlay"><i class="fas fa-eye"></i></div>
+          </div>
+          <div class="food-info">
+            <div class="food-top"><h3 class="food-name">Margherita Supreme</h3><div class="food-rating"><i class="fas fa-star"></i> 4.7</div></div>
+            <p class="food-desc">San Marzano tomatoes, fresh mozzarella, basil & olive oil.</p>
+            <div class="food-bottom"><span class="food-price">₹329</span><button class="add-cart-btn" data-name="Margherita Supreme" data-price="329" data-img="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=80"><i class="fas fa-plus"></i> Add</button></div>
+          </div>
+        </div>
+        <div class="food-card" data-category="vegan" data-name="Loaded Masala Fries">
+          <div class="food-badge veg-badge"><i class="fas fa-circle"></i></div>
+          <div class="food-img-wrap">
+            <img class="food-img" src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400&q=80" alt="Loaded Masala Fries" loading="lazy" />
+            <div class="food-img-overlay"><i class="fas fa-eye"></i></div>
+          </div>
+          <div class="food-info">
+            <div class="food-top"><h3 class="food-name">Loaded Masala Fries</h3><div class="food-rating"><i class="fas fa-star"></i> 4.6</div></div>
+            <p class="food-desc">Crispy fries tossed with chaat masala, jalapeños & cheese dip.</p>
+            <div class="food-bottom"><span class="food-price">₹149</span><button class="add-cart-btn" data-name="Loaded Masala Fries" data-price="149" data-img="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400&q=80"><i class="fas fa-plus"></i> Add</button></div>
+          </div>
+        </div>
+        <div class="food-card" data-category="veg" data-name="Bombay Club Sandwich">
+          <div class="food-badge veg-badge"><i class="fas fa-circle"></i></div>
+          <div class="food-img-wrap">
+            <img class="food-img" src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=400&q=80" alt="Bombay Club Sandwich" loading="lazy" />
+            <div class="food-img-overlay"><i class="fas fa-eye"></i></div>
+          </div>
+          <div class="food-info">
+            <div class="food-top"><h3 class="food-name">Bombay Club Sandwich</h3><div class="food-rating"><i class="fas fa-star"></i> 4.5</div></div>
+            <p class="food-desc">Toasted bread with potato tikki, cheese, cucumber & mint chutney.</p>
+            <div class="food-bottom"><span class="food-price">₹179</span><button class="add-cart-btn" data-name="Bombay Club Sandwich" data-price="179" data-img="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=400&q=80"><i class="fas fa-plus"></i> Add</button></div>
+          </div>
+        </div>
+        <div class="food-card" data-category="gluten-free" data-name="Arrabbiata Pasta">
+          <div class="food-badge veg-badge"><i class="fas fa-circle"></i></div>
+          <div class="food-img-wrap">
+            <img class="food-img" src="https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?w=400&q=80" alt="Arrabbiata Pasta" loading="lazy" />
+            <div class="food-img-overlay"><i class="fas fa-eye"></i></div>
+          </div>
+          <div class="food-info">
+            <div class="food-top"><h3 class="food-name">Arrabbiata Pasta</h3><div class="food-rating"><i class="fas fa-star"></i> 4.7</div></div>
+            <p class="food-desc">Penne in spicy tomato sauce with garlic, olives & parmesan.</p>
+            <div class="food-bottom"><span class="food-price">₹219</span><button class="add-cart-btn" data-name="Arrabbiata Pasta" data-price="219" data-img="https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?w=400&q=80"><i class="fas fa-plus"></i> Add</button></div>
+          </div>
+        </div>
+        <div class="food-card" data-category="drinks vegan" data-name="Signature Cold Coffee">
+          <div class="food-badge veg-badge"><i class="fas fa-circle"></i></div>
+          <div class="food-img-wrap">
+            <img class="food-img" src="https://images.unsplash.com/photo-1517959105821-eaf2591984ca?w=400&q=80" alt="Signature Cold Coffee" loading="lazy" />
+            <div class="food-img-overlay"><i class="fas fa-eye"></i></div>
+          </div>
+          <div class="food-info">
+            <div class="food-top"><h3 class="food-name">Signature Cold Coffee</h3><div class="food-rating"><i class="fas fa-star"></i> 4.9</div></div>
+            <p class="food-desc">Double espresso, cold milk, vanilla ice cream & caramel drizzle.</p>
+            <div class="food-bottom"><span class="food-price">₹189</span><button class="add-cart-btn" data-name="Signature Cold Coffee" data-price="189" data-img="https://images.unsplash.com/photo-1517959105821-eaf2591984ca?w=400&q=80"><i class="fas fa-plus"></i> Add</button></div>
+          </div>
+        </div>
+        <div class="food-card" data-category="drinks vegan" data-name="Ranchi Sattu Latte">
+          <div class="food-badge veg-badge"><i class="fas fa-circle"></i></div>
+          <div class="food-img-wrap">
+            <img class="food-img" src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=400&q=80" alt="Ranchi Sattu Latte" loading="lazy" />
+            <div class="food-img-overlay"><i class="fas fa-eye"></i></div>
+          </div>
+          <div class="food-info">
+            <div class="food-top"><h3 class="food-name">Ranchi Sattu Latte</h3><div class="food-rating"><i class="fas fa-star"></i> 4.8</div></div>
+            <p class="food-desc">Local sattu latte with warm spices, almond milk, and a cinnamon finish.</p>
+            <div class="food-bottom"><span class="food-price">₹169</span><button class="add-cart-btn" data-name="Ranchi Sattu Latte" data-price="169" data-img="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=400&q=80"><i class="fas fa-plus"></i> Add</button></div>
+          </div>
+        </div>
+        <div class="food-card" data-category="veganan" data-name="Steamed Veg Momos">
+          <div class="food-badge veg-badge"><i class="fas fa-circle"></i></div>
+          <div class="food-img-wrap">
+            <img class="food-img" src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=400&q=80" alt="Steamed Veg Momos" loading="lazy" />
+            <div class="food-img-overlay"><i class="fas fa-eye"></i></div>
+          </div>
+          <div class="food-info">
+            <div class="food-top"><h3 class="food-name">Steamed Veg Momos</h3><div class="food-rating"><i class="fas fa-star"></i> 4.6</div></div>
+            <p class="food-desc">Soft dumplings with spiced veggies, served with red chutney.</p>
+            <div class="food-bottom"><span class="food-price">₹139</span><button class="add-cart-btn" data-name="Steamed Veg Momos" data-price="139" data-img="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=400&q=80"><i class="fas fa-plus"></i> Add</button></div>
+          </div>
+        </div>
+        <div class="food-card" data-category="non-veg" data-name="Spicy Chicken Kathi Roll">
+          <div class="food-badge non-veg-badge"><i class="fas fa-circle"></i></div>
+          <div class="food-img-wrap">
+            <img class="food-img" src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=400&q=80" alt="Spicy Chicken Kathi Roll" loading="lazy" />
+            <div class="food-img-overlay"><i class="fas fa-eye"></i></div>
+          </div>
+          <div class="food-info">
+            <div class="food-top"><h3 class="food-name">Spicy Chicken Kathi Roll</h3><div class="food-rating"><i class="fas fa-star"></i> 4.8</div></div>
+            <p class="food-desc">Flaky paratha filled with tikka chicken, onions & house sauce.</p>
+            <div class="food-bottom"><span class="food-price">₹229</span><button class="add-cart-btn" data-name="Spicy Chicken Kathi Roll" data-price="229" data-img="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=400&q=80"><i class="fas fa-plus"></i> Add</button></div>
+          </div>
+        </div>
+        <div class="food-card" data-category="veg" data-name="Paneer Tikka Wrap">
+          <div class="food-badge veg-badge"><i class="fas fa-circle"></i></div>
+          <div class="food-img-wrap">
+            <img class="food-img" src="https://images.unsplash.com/photo-1604467794349-0b74285de7e7?w=400&q=80" alt="Paneer Tikka Wrap" loading="lazy" />
+            <div class="food-img-overlay"><i class="fas fa-eye"></i></div>
+          </div>
+          <div class="food-info">
+            <div class="food-top"><h3 class="food-name">Paneer Tikka Wrap</h3><div class="food-rating"><i class="fas fa-star"></i> 4.7</div></div>
+            <p class="food-desc">Grilled paneer, veggies & green chutney wrapped in whole wheat.</p>
+            <div class="food-bottom"><span class="food-price">₹199</span><button class="add-cart-btn" data-name="Paneer Tikka Wrap" data-price="199" data-img="https://images.unsplash.com/photo-1604467794349-0b74285de7e7?w=400&q=80"><i class="fas fa-plus"></i> Add</button></div>
+          </div>
+        </div>
+        <div class="food-card" data-category="non-veg" data-name="CafeBite Mega Combo">
+          <div class="food-badge non-veg-badge"><i class="fas fa-circle"></i></div>
+          <div class="food-img-wrap">
+            <img class="food-img" src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=400&q=80" alt="CafeBite Mega Combo" loading="lazy" />
+            <div class="food-img-overlay"><i class="fas fa-eye"></i></div>
+            <div class="bestseller-tag">🔥 Best Seller</div>
+          </div>
+          <div class="food-info">
+            <div class="food-top"><h3 class="food-name">CafeBite Mega Combo</h3><div class="food-rating"><i class="fas fa-star"></i> 4.9</div></div>
+            <p class="food-desc">Burger + Fries + Coffee + Momos. The ultimate feast for one.</p>
+            <div class="food-bottom"><span class="food-price">₹499 <del class="food-og-price">₹726</del></span><button class="add-cart-btn" data-name="CafeBite Mega Combo" data-price="499" data-img="https://images.unsplash.com/photo-1550547660-d9450f859349?w=400&q=80"><i class="fas fa-plus"></i> Add</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFERS SECTION -->
+  <section id="offers" class="offers-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Hot Deals</span>
+        <h2>Special <span>Offers</span> Just For You</h2>
+        <p>Limited time deals — grab them before they're gone!</p>
+      </div>
+      <div class="offers-grid">
+        <div class="offer-card offer-1">
+          <div class="offer-icon"><i class="fas fa-gifts"></i></div>
+          <div class="offer-content"><h3>Buy 1 Get 1 FREE</h3><p>On burgers & wraps every Tuesday. Add two and pay for one.</p><div class="offer-code">Code: <strong>BOGO50</strong></div></div>
+          <div class="offer-glow"></div>
+        </div>
+        <div class="offer-card offer-2">
+          <div class="offer-icon"><i class="fas fa-percent"></i></div>
+          <div class="offer-content"><h3>Flat 30% OFF</h3><p>On your first 3 orders. New customers only. Valid on all items.</p><div class="offer-code">Code: <strong>NEW30</strong></div></div>
+          <div class="offer-glow"></div>
+        </div>
+        <div class="offer-card offer-3">
+          <div class="offer-icon"><i class="fas fa-motorcycle"></i></div>
+          <div class="offer-content"><h3>Free Delivery</h3><p>On orders above ₹499. No coupon needed. Always & forever.</p><div class="offer-code">Auto: <strong>₹499+</strong></div></div>
+          <div class="offer-glow"></div>
+        </div>
+      </div>
+      <div class="special-promo">
+        <div class="special-promo-card">
+          <div class="promo-tag">Daily Special</div>
+          <h3>Smoky Truffle Burger</h3>
+          <p>Build urgency with a premium special that highlights the chef’s favorite and limited stock.</p>
+          <div class="promo-timer"><span id="dailyCountdown">00h 00m 00s</span> left</div>
+          <div class="promo-actions"><span class="promo-price">₹379</span><a href="#menu" class="btn btn-primary">Order Special</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reservation" class="reservation-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Book a Table</span>
+        <h2>Reserve Your <span>Spot</span></h2>
+        <p>Easy table bookings with date picker, guest count, and special occasion notes.</p>
+      </div>
+      <div class="reservation-grid">
+        <div class="reservation-preview">
+          <div class="reservation-card">
+            <h3>Table Reservation</h3>
+            <p>Choose the perfect date and time, add a note for the chef, and we’ll take care of the rest.</p>
+            <ul>
+              <li><i class="fas fa-check"></i> Instant booking confirmation</li>
+              <li><i class="fas fa-check"></i> Priority seating for groups</li>
+              <li><i class="fas fa-check"></i> Special occasion handling</li>
+            </ul>
+          </div>
+        </div>
+        <form id="reservationForm" class="reservation-form">
+          <div class="field-row">
+            <input type="text" name="reserveName" required placeholder="Your Name" />
+            <input type="tel" name="reservePhone" required placeholder="Phone Number" />
+          </div>
+          <div class="field-row">
+            <input type="date" name="reserveDate" required />
+            <input type="time" name="reserveTime" required />
+          </div>
+          <div class="field-row">
+            <select name="reserveGuests" required>
+              <option value="">Guests</option>
+              <option value="1">1 Guest</option>
+              <option value="2">2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4 Guests</option>
+              <option value="5">5+ Guests</option>
+            </select>
+            <select name="reserveOccasion" required>
+              <option value="">Occasion</option>
+              <option value="Birthday">Birthday</option>
+              <option value="Anniversary">Anniversary</option>
+              <option value="Business Meeting">Business Meeting</option>
+              <option value="Casual Dining">Casual Dining</option>
+            </select>
+          </div>
+          <textarea name="reserveNotes" rows="4" placeholder="Special requests or notes"></textarea>
+          <button type="submit" class="btn btn-primary"><i class="fas fa-calendar-check"></i> Confirm Reservation</button>
+          <div id="reserveSuccess" class="form-success">Your table booking is confirmed. See you soon!</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS SECTION -->
+  <section class="reviews-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Customer Love</span>
+        <h2>What <span>Customers</span> Are Saying</h2>
+        <p>Real reviews from happy guests who love fast delivery and premium taste.</p>
+      </div>
+      <div class="review-slider">
+        <div class="reviews-track">
+          <article class="review-card">
+          <div class="review-top"><div class="review-avatar"><i class="fas fa-user"></i></div><div><h3>Priya Sharma</h3><span>Regular Customer</span></div></div>
+          <p>“CafeBite never misses. The combo meals arrive hot, packaging is premium, and the flavours are consistent every time.”</p>
+          <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+        </article>
+        <article class="review-card">
+          <div class="review-top"><div class="review-avatar"><i class="fas fa-user"></i></div><div><h3>Rahul Verma</h3><span>Foodie</span></div></div>
+          <p>“The mobile experience feels like Swiggy and Zomato, but with a more premium vibe. The cold coffee is top tier!”</p>
+          <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        </article>
+        <article class="review-card">
+          <div class="review-top"><div class="review-avatar"><i class="fas fa-user"></i></div><div><h3>Neha Singh</h3><span>Office Lunch</span></div></div>
+          <p>“Easy ordering, helpful filters, and every order arrived fresh. Great service and the cart sidebar works flawlessly.”</p>
+          <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+        </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about" class="about-section">
+    <div class="container about-container">
+      <div class="about-img-wrap">
+        <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=600&q=80" alt="CafeBite Kitchen" loading="lazy" />
+        <div class="about-badge"><span>Est.</span><strong>2019</strong></div>
+      </div>
+      <div class="about-content">
+        <span class="section-tag">Our Story</span>
+        <h2>Fast food with a <span>premium cafe touch</span></h2>
+        <p>CafeBite blends comfort dining with efficient delivery. We source fresh ingredients, build curated combos, and promise fast service without compromising flavour.</p>
+        <div class="about-features">
+          <div class="about-feature"><i class="fas fa-seedling"></i><h3>Fresh Ingredients</h3><p>Handpicked vegetables, artisanal buns, and the finest sauces in every meal.</p></div>
+          <div class="about-feature"><i class="fas fa-bolt"></i><h3>Lightning Delivery</h3><p>Trackable orders, punctual riders, and hot food delivered in under 30 minutes.</p></div>
+          <div class="about-feature"><i class="fas fa-heart"></i><h3>Customer First</h3><p>Friendly support, easy cart operations, and a menu designed for every craving.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Get In Touch</span>
+        <h2>Contact <span>CafeBite</span></h2>
+        <p>Have a question or want to order directly? Reach out and we'll serve you quickly.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info-wrap">
+          <div class="contact-info-card"><i class="fas fa-envelope"></i><h3>Email</h3><p>hello@cafebite.com</p></div>
+          <div class="contact-info-card"><i class="fas fa-phone-alt"></i><h3>Phone</h3><p>+91 6299953232</p></div>
+          <div class="contact-info-card"><i class="fas fa-map-marker-alt"></i><h3>Address</h3><p> Ramgrah Jharkhand</p></div>
+          <div class="map-placeholder"><i class="fas fa-map-marked-alt"></i><p>Google Map Placeholder</p><span>Embed live map in production</span></div>
+        </div>
+        <div class="contact-form-wrap">
+          <div id="formSuccess" class="form-success">Thanks! Your message has been sent.</div>
+          <form id="contactForm" class="contact-form">
+            <div class="field-row"><input type="text" name="name" required placeholder="Your Name" /><input type="email" name="email" required placeholder="Your Email" /></div>
+            <input type="text" name="subject" required placeholder="Subject" />
+            <textarea name="message" rows="5" required placeholder="Write your message..."></textarea>
+            <button type="submit" class="btn btn-primary form-submit"><i class="fas fa-paper-plane"></i> Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer-section">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="nav-logo">Cafe<span>Bite</span></a>
+        <p>Premium fast-food delivery with a dark cafe aesthetic, modern interactions, and delicious combos.</p>
+      </div>
+      <div class="footer-links">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#offers">Offers</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-socials">
+        <h3>Follow Us</h3>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 CafeBite. Crafted for fast food lovers everywhere.</p></div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
